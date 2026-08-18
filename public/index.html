@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortnite Companion Hub - Coleção, Loja Diária, Skins e Mapa Tático</title>
+  <meta name="description" content="Aplicação web interativa para jogadores de Fortnite com rastreamento da Coleção de Elementais ESD, Loja Diária em tempo real, Catálogo de Skins e Mapa Tático de POIs.">
+  <meta name="theme-color" content="#080c14">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+
+  <!-- Ordem de Carregamento Estrita de Estilos (webspecs) -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/var.css">
+  <link rel="stylesheet" href="css/skin.css">
+
+  <!-- Ponto de Entrada Executável ES Module (webspecs) -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- Shell Navigation Header -->
+  <header>
+    <nav id="navbar-container" class="navbar" aria-label="Navegação Principal"></nav>
+  </header>
+
+  <!-- Main SPA View Container -->
+  <main id="app-container" class="app-container">
+    <section id="view-container" aria-live="polite"></section>
+  </main>
+
+  <!-- Shell Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2026 Fortnite Companion Hub. Desenvolvido para máxima performance e experiência de jogo.</p>
+    <p style="margin-top: 0.35rem; font-size: var(--font-size-xs); color: var(--text-dim);">Fortnite é uma marca registrada da Epic Games, Inc.</p>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <aside id="toast-container" class="toast-container" aria-live="assertive"></aside>
+</body>
+</html>

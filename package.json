@@ -1,0 +1,23 @@
+{
+  "name": "fortnite-companion-hub",
+  "version": "1.0.0",
+  "description": "Fortnite Companion Hub - High performance Vanilla JS SPA with Vercel Serverless Functions and Firebase",
+  "type": "module",
+  "main": "public/js/app.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "npx vercel dev"
+  },
+  "keywords": [
+    "fortnite",
+    "spa",
+    "vanilla-js",
+    "vercel-serverless",
+    "firebase"
+  ],
+  "author": "Jarvis",
+  "license": "MIT",
+  "devDependencies": {
+    "vercel": "^34.0.0"
+  }
+}

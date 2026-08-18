@@ -1,0 +1,11 @@
+/* ==========================================================================
+   SKIN.CSS - Componentes Visuais, Layouts e Estilização da Aplicação
+   Padrão webspecs: Carregado estritamente após reset.css e var.css.
+   Todos os valores visuais consomem os tokens de variáveis de var.css.
+   ========================================================================== */
+
+@import url('main.css');
+@import url('elementals.css');
+@import url('shop.css');
+@import url('skins.css');
+@import url('map.css');

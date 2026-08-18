@@ -1,0 +1,95 @@
+/* Tactical Map Viewport Styles */
+
+/* Map Centered Container Wrapper */
+.map-container-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0 0 2rem 0;
+}
+
+/* Map Viewport: Arrastável com cursor dinâmico */
+.map-viewport {
+  position: relative;
+  width: min(100%, calc(100vh - 200px));
+  max-width: 1000px;
+  aspect-ratio: 1 / 1;
+  background: #030712;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(56, 189, 248, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.map-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+/* Camada interna que recebe o zoom e pan */
+.map-content-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform-origin: center center;
+  user-select: none;
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Floating Zoom Controls */
+.map-floating-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: rgba(8, 14, 26, 0.85);
+  backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 0.35rem;
+  box-shadow: var(--shadow-main);
+  cursor: default;
+}
+
+.map-zoom-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.map-zoom-btn:hover {
+  background: var(--primary-accent);
+  color: #040914;
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 10px var(--glass-glow);
+}

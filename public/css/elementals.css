@@ -1,0 +1,349 @@
+/* Elementals Collection Styles - 3 Visual States Mechanics */
+
+.elementals-overview {
+  background: var(--bg-card);
+  backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.elementals-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-accent), var(--gold-mastered));
+  border-radius: var(--radius-full);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Elementals Grid */
+.elementals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Elemental Card Base */
+.elemental-card {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: var(--backdrop-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition-smooth);
+}
+
+.elemental-card:hover {
+  transform: translateY(-4px);
+  background: var(--bg-card-hover);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Card Header Badge & Crown */
+.elemental-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.crown-indicator {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 1.35rem;
+  display: none;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.8));
+  animation: pulseCrown 2s infinite ease-in-out;
+}
+
+@keyframes pulseCrown {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Card Sprite Image */
+.elemental-sprite-container {
+  width: 120px;
+  height: 120px;
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.elemental-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Card Content Info */
+.elemental-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  transition: color 0.3s ease;
+}
+
+.elemental-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.elemental-state-btn {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  pointer-events: none; /* O clique é capturado pelo container do card via event delegation */
+  transition: var(--transition-fast);
+}
+
+/* ========================================================
+   ESTADO 1: DESCONHECIDO (Não Dominado)
+   ======================================================== */
+.elemental-card.state-unknown {
+  border-color: var(--glass-border);
+  opacity: 0.9;
+}
+
+/* Sombra/silhueta do sprite quando não dominado */
+.elemental-card.state-unknown .elemental-sprite {
+  filter: brightness(0) opacity(0.35);
+  transition: var(--transition-fast);
+}
+
+.elemental-card.state-unknown .elemental-name {
+  color: var(--text-main);
+  opacity: 1;
+}
+
+.elemental-card.state-unknown .elemental-state-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+}
+
+/* ========================================================
+   ESTADO 2: OBTIDO / ENCONTRADO (Não Dominado)
+   ======================================================== */
+.elemental-card.state-obtained {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(18, 25, 41, 0.85);
+}
+
+/* Sombra com suave iluminação ciana quando encontrado mas ainda não dominado */
+.elemental-card.state-obtained .elemental-sprite {
+  filter: brightness(0) opacity(0.55) drop-shadow(0 0 6px rgba(56, 189, 248, 0.4));
+  transition: var(--transition-fast);
+}
+
+.elemental-card.state-obtained .elemental-name {
+  color: var(--primary-accent);
+}
+
+.elemental-card.state-obtained .elemental-state-btn {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--primary-accent);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* ========================================================
+   ESTADO 3: DOMINADO 👑 (Imagem 100% Revelada e Iluminada)
+   ======================================================== */
+.elemental-card.state-mastered {
+  border: 2px solid var(--gold-mastered);
+  box-shadow: 0 0 16px var(--gold-glow), inset 0 0 20px rgba(250, 204, 21, 0.12);
+  background: linear-gradient(180deg, rgba(30, 27, 15, 0.95) 0%, rgba(18, 25, 41, 0.95) 100%);
+}
+
+.elemental-card.state-mastered .crown-indicator {
+  display: block;
+}
+
+.elemental-card.state-mastered .elemental-sprite {
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.75));
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.elemental-card.state-mastered .elemental-name {
+  color: var(--gold-mastered);
+}
+
+.elemental-card.state-mastered .elemental-state-btn {
+  background: rgba(250, 204, 21, 0.2);
+  color: var(--gold-mastered);
+  border-color: var(--gold-mastered);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.3);
+}
+
+/* ========================================================
+   SKELETON / LOADING STATE
+   ======================================================== */
+@keyframes skeletonPulseShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-pulse {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.03) 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulseShimmer 1.6s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+.elemental-skeleton {
+  pointer-events: none;
+  min-height: 280px;
+}
+
+.skeleton-badge-box {
+  width: 60px;
+  height: 20px;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-sprite-box {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-full);
+  margin: 1rem 0;
+}
+
+.skeleton-title-box {
+  width: 70%;
+  height: 22px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-desc-box {
+  width: 90%;
+  height: 36px;
+  margin-bottom: 1rem;
+}
+
+.skeleton-btn-box {
+  width: 100%;
+  height: 34px;
+  border-radius: var(--radius-md);
+}
+
+/* ========================================================
+   FALLBACK EMPTY STATE ("Nenhum Sprite ativo")
+   ======================================================== */
+.elementals-empty-state {
+  grid-column: 1 / -1;
+  background: var(--bg-card);
+  backdrop-filter: var(--backdrop-blur);
+  border: 1px dashed var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.empty-state-icon {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 0 12px var(--glass-glow));
+  animation: pulseCrown 3s infinite ease-in-out;
+}
+
+.empty-state-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.empty-state-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.6;
+}
+
